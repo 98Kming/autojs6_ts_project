@@ -1,0 +1,8 @@
+<linear>
+    <vertical>
+        <text>Auto.js 6 TypeScript Project</text>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <text id="status">Status: Not Started</text>
+    </vertical>
+</linear>
