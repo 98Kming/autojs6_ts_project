@@ -27,33 +27,41 @@ class AdaptiveProjectPlugin {
                         if (filename.endsWith('.js')) {
                             const tsFile = path.resolve(compiler.context, this.tsDir, filename.replace(/\.js$/, '.ts'));
                             let needUiHeader = false;
-                            if (fs.existsSync(tsFile)) {
-                                const tsContent = fs.readFileSync(tsFile, 'utf-8');
-                                const firstLine = tsContent.split('\n')[0];
-                                if (firstLine.includes('ui')) {
-                                    needUiHeader = true;
-                                }
-                            }
                             let originalSource = assets[filename].source();
-
-                            // 替换 ui.layoutFile
+                            // 替换 layoutFile:
                             originalSource = originalSource.replace(
-                                /ui\.layoutFile\((['"])(.+?\.xml)\1\)/g,
+                                /(?<!\/[\/*].*)(['"])layoutFile\:(.+?\.xml)\1(?!.*?\*\/)/g,
                                 (match, quote, xmlPath) => {
                                     // 解析 xml 文件绝对路径
                                     const absXmlPath = path.resolve(compiler.context, `./${this.layoutDir}`, xmlPath);
-                                    console.log(`Processing XML file: ${absXmlPath}`);
+                                    console.log(`2Processing XML file: ${absXmlPath}`);
                                     if (fs.existsSync(absXmlPath)) {
                                         let xmlContent = fs.readFileSync(absXmlPath, 'utf-8');
                                         // 转义内容中的反斜杠和引号
                                         xmlContent = xmlContent.replace(/\\/g, '\\\\').replace(/`/g, '\\`');
-                                        return `ui.layout(${xmlContent})`;
+                                        return `${xmlContent}`;
+                                    } else {
+                                        throw new Error(`XML file not found: ${absXmlPath}`);
+                                    }
+                                }
+                            );                    
+                            originalSource = originalSource.replace(      
+                                /(?<!\/[\/*].*)layoutFile\((['"])(.+?\.xml)\1(?!.*?\*\/)/g,
+                                (match, quote, xmlPath) => {
+                                    needUiHeader = true
+                                    // 解析 xml 文件绝对路径
+                                    const absXmlPath = path.resolve(compiler.context, `./${this.layoutDir}`, xmlPath);
+                                    console.log(`2Processing XML file: ${absXmlPath}`);
+                                    if (fs.existsSync(absXmlPath)) {
+                                        let xmlContent = fs.readFileSync(absXmlPath, 'utf-8');
+                                        // 转义内容中的反斜杠和引号
+                                        xmlContent = xmlContent.replace(/\\/g, '\\\\').replace(/`/g, '\\`');
+                                        return `layout(${xmlContent}`;
                                     } else {
                                         throw new Error(`XML file not found: ${absXmlPath}`);
                                     }
                                 }
                             );
-
                             if (needUiHeader) {
                                 originalSource = '"ui";\n' + originalSource;
                             }
