@@ -33,6 +33,12 @@ module.exports = {
         test: /\.ts$/,
         exclude: /node_modules/,
       },
+      {
+        loader: 'raw-loader', // 作为字符串导入（触发监听）
+        test: /\.xml$/, // 匹配 XML 文件
+        include: path.resolve(__dirname, "./layout"),
+        exclude: /node_modules/,
+      }
     ],
   },
 
