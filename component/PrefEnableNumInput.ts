@@ -1,0 +1,40 @@
+import { PrefNumInput } from "./PrefNumInput";
+import { PrefSwitch } from "./PrefSwitch";
+import { AbstractPrefView } from "./PrefView"
+export type PrefEnableNumInputView = {
+  input: JsEditText & PrefView<PrefNumInput>
+  switch: JsSwitch & PrefView<PrefSwitch>
+}
+export class PrefEnableNumInput extends AbstractPrefView<PrefEnableNumInput,PrefEnableNumInputView> {
+
+  _onFinishInflation(view: PrefEnableNumInputView): void {}
+
+  constructor() { 
+    super();
+    this.defineAttr("text",
+      (view, _, value) => {
+        this.view.switch.setText(value)
+      })
+    this.defineAttr("min",
+      (view, _, value) => {
+        this.view.input.widget.setMin(value)
+      })
+    this.defineAttr("max",
+      (view, _, value) => {
+        this.view.input.widget.setMax(value)
+      })
+  }
+  render(): string {
+    return `<horizontal>
+        <pref-switch id="switch" layoutDirection="rtl" />
+        <pref-num-input id="input" w="50"/>
+      </horizontal>`;
+  }
+
+   loadPrefValue(): void {
+    this.view.input.widget.setKey(this.getKey())
+    this.view.input.widget.loadPrefValue()
+    this.view.switch.widget.setKey(this.getKey())
+    this.view.switch.widget.loadPrefValue()
+   }
+}
