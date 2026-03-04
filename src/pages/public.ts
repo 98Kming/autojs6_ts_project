@@ -291,6 +291,10 @@ class UnknownPage extends BasePage {
   name: string = "未知页面"
   is(img: Image): boolean { return true }
   back(): boolean {
+    let point = 关闭_point()
+    if(point) {
+      return this.click(point)
+    }
     const beforeImg = screen.forceCapture()
     this.clickPoint(100, screen.height - 100) && this.clickPoint(screen.width / 2, screen.height - 10)
     sleep(1000)

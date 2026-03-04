@@ -29,7 +29,7 @@ export class 日常任务 {
       ui.寰球救援_领票.isChecked()&&PageRoute.goto(page_寰球救援) && page_寰球救援.领取入场券()
       ui.食堂.isChecked() && PageRoute.goto(page_食堂) && page_食堂.领取体力()
       ui.商店_超时空军团兵碎片.isChecked() && PageRoute.goto(page_历练大厅_商店) && page_历练大厅_商店.购买超时空军团兵碎片()
-      if(PageRoute.goto(page_军团)) {
+      if((ui.军团_每日一刀.widget.isChecked() || ui.军团_军团商店.isChecked() || ui.军团_异域挑战.isChecked()) && PageRoute.goto(page_军团)) {
         ui.军团_每日一刀.widget.isChecked() && PageRoute.goto(page_每日一刀) && page_每日一刀.click_砍一刀()
         ui.军团_军团商店.isChecked() && PageRoute.goto(page_军团商店) && page_军团商店.click_军团商店_寰球救援入场券()
         ui.军团_军团商店.isChecked() && PageRoute.goto(page_军团商店) && page_军团商店.click_军团商店_寰球远征入场券()
