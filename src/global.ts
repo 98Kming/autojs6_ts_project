@@ -19,3 +19,5 @@ let _ui = mainWindow.window
 export const smallWindow = new SmallWindow(mainWindow)
 
 export enum GameType { 普通关卡 = '普通关卡', 精英关卡 = '精英关卡', 寰球救援 = '寰球救援', 元素试炼 = '元素试炼', 寰球远征_准备 = '寰球远征_准备' }
+
+

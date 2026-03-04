@@ -1,18 +1,18 @@
 import { FloatWindow } from "../component/FloatWindow";
 import { MainWindow } from "./MainWindow";
 
-export class SmallWindow extends FloatWindow<{btn: View & JsButton}> {
+export class SmallWindow extends FloatWindow<{ btn: View & JsButton }> {
   constructor(private mainWindow: Internal.UI | MainWindow) {
     super('layoutFile:../layout/small.xml', false);
     this.window.setPosition(device.width - 150, 20)
     let _this = this
     this.window.btn.setOnClickListener(new android.view.View.OnClickListener({
       onClick(param0) {
-      if (_this.window.btn.text() === '主界面') {
-        _this.hide()
-      } else if (_this.window.btn.text().includes('停止')) {
-        _this.close()
-      }
+        if (_this.window.btn.text() === '主界面') {
+          _this.hide()
+        } else if (_this.window.btn.text().includes('停止')) {
+          _this.close()
+        }
 
       },
     }))
@@ -26,9 +26,11 @@ export class SmallWindow extends FloatWindow<{btn: View & JsButton}> {
   }
 
   show(text: string) {
-    this.window.btn.setText(text)
-    this.mView.setVisibility(0)
-    this.mainWindow instanceof MainWindow ? (this.mainWindow as MainWindow).hide() : {}
+    ui.run(() => {
+      this.window.btn.setText(text)
+      this.mView.setVisibility(0)
+      this.mainWindow instanceof MainWindow ? (this.mainWindow as MainWindow).hide() : {}
+    })
   }
 
   hide() {

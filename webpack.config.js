@@ -5,6 +5,7 @@ const AdaptiveProjectPlugin = require("./plugin/adaptive");
 module.exports = {
   entry: {
     main: path.resolve(__dirname, "./src/main.ts"),
+    //main: path.resolve(__dirname, "./test/route.ts"),
   },
 
   output: {
@@ -48,7 +49,7 @@ module.exports = {
   },
 
   optimization: {
-    minimize: true,
+    minimize: false,
   },
 
   watch: true,
