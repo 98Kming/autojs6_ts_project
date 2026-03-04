@@ -1,6 +1,6 @@
 
-import { AbstractPrefView } from "./PrefView";
-export class PrefCheckBox extends AbstractPrefView<PrefCheckBox,JsCheckBox> {
+import { AbstractConfigurableView } from "./AbstractConfigurableView";
+export class PrefCheckBox extends AbstractConfigurableView<PrefCheckBox,JsCheckBox> {
   protected keySuffix: string = "_checkbox"
   render(): string {
     return `<checkbox />`

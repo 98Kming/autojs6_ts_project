@@ -2,12 +2,12 @@ import { driverInstance } from "../src/ReactiveFormDriver"
 
 
 
-export abstract class AbstractPrefView<WIDGET extends AbstractPrefView<WIDGET, VIEW>, VIEW> extends ui.Widget {
+export abstract class AbstractConfigurableView<WIDGET extends AbstractConfigurableView<WIDGET, VIEW>, VIEW> extends ui.Widget implements ConfigurableWidget {
   private key?: string
   protected keySuffix: string = ""
   private pref?: Internal.LocalStorage
   protected driverInstance = driverInstance
-  view!: VIEW & PrefView<WIDGET>
+  view!: VIEW & ConfigurableView<WIDGET>
   constructor() {
     super();
     ui.Widget.call(this);
@@ -21,9 +21,8 @@ export abstract class AbstractPrefView<WIDGET extends AbstractPrefView<WIDGET, V
   abstract _onFinishInflation(view: VIEW): void
 
   onFinishInflation(view: VIEW): void {
-
-    this._onFinishInflation(view)
     this.loadPrefValue()
+    this._onFinishInflation(view)
   }
 
   getKey(): string {
@@ -63,9 +62,11 @@ export abstract class AbstractPrefView<WIDGET extends AbstractPrefView<WIDGET, V
   }
 
   setVisibility(visibility: number) {
-    ui.run(() => {
-      this.view.setVisibility(visibility)
-    })
+    if (this.view && this.view.getVisibility() !== visibility) {
+      ui.run(() => {
+        this.view.setVisibility(visibility)
+      })
+    }
   }
   getVisibility(): number {
     return this.view.getVisibility()

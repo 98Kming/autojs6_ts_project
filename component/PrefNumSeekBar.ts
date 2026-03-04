@@ -1,11 +1,11 @@
 import { PrefNumInput } from "./PrefNumInput";
-import { AbstractPrefView } from "./PrefView";
+import { AbstractConfigurableView } from "./AbstractConfigurableView";
 export type PrefNumSeekBarView = {
   text: JsTextView,
   seekbar: JsSeekBar,
-  input: JsEditText & PrefView<PrefNumInput>
+  input: JsEditText & ConfigurableView<PrefNumInput>
 }
-export class PrefNumSeekBar extends AbstractPrefView<PrefNumSeekBar,PrefNumSeekBarView> {
+export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,PrefNumSeekBarView> {
   // 用于记录原始进度，方便在用户修改后进行比较
   originalProgress: number = 0;
   modify: boolean = false; // 标记是否正在修改，避免循环调用

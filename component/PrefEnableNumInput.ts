@@ -1,11 +1,11 @@
 import { PrefNumInput } from "./PrefNumInput";
 import { PrefSwitch } from "./PrefSwitch";
-import { AbstractPrefView } from "./PrefView"
+import { AbstractConfigurableView } from "./AbstractConfigurableView"
 export type PrefEnableNumInputView = {
-  input: JsEditText & PrefView<PrefNumInput>
-  switch: JsSwitch & PrefView<PrefSwitch>
+  input: JsEditText & ConfigurableView<PrefNumInput>
+  switch: JsSwitch & ConfigurableView<PrefSwitch>
 }
-export class PrefEnableNumInput extends AbstractPrefView<PrefEnableNumInput,PrefEnableNumInputView> {
+export class PrefEnableNumInput extends AbstractConfigurableView<PrefEnableNumInput,PrefEnableNumInputView> {
 
   _onFinishInflation(view: PrefEnableNumInputView): void {}
 

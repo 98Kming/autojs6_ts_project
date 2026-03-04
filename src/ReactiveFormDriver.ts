@@ -1,8 +1,12 @@
+import { dependencies } from "webpack";
+import { PrefCheckBox } from "../component/PrefCheckBox";
+import { PrefSpinner } from "../component/PrefSpinner";
+
 class ReactiveFormDriver {
   private formState: Map<string, boolean> = new Map();
   private rules: VisibilityRule[] = [];
   // 缓存 View 引用，防止通过 mainWindow 访问不及时
-  private viewCache: Map<string, PrefView<any>> = new Map();
+  private viewCache: Map<string, ConfigurableView<ConfigurableWidget> | View> = new Map();
 
   setRules(rules: VisibilityRule[]) {
     this.rules = rules;
@@ -10,8 +14,8 @@ class ReactiveFormDriver {
     const allKeys = new Set<string>();
     rules.forEach(r => {
       allKeys.add(r.targetKey);
-      r.show.forEach(k => allKeys.add(k));
-      r.hide.forEach(k => allKeys.add(k));
+      r.shows.forEach(k => allKeys.add(k));
+      r.hides.forEach(k => allKeys.add(k));
 
       // 缓存 View
       if (r.view && r.targetKey) {
@@ -38,6 +42,8 @@ class ReactiveFormDriver {
     this.refreshVisibility();
   }
 
+  
+
   /**
    * state只代表是否选中，还需要判断show和hide中的视图是否显示
    */
@@ -45,7 +51,7 @@ class ReactiveFormDriver {
     if (!this.rules) return;
 
     // 初始化映射
-    const keyToViewMap = new Map<string, PrefView<any>>();
+    const keyToViewMap = new Map<string, ConfigurableView<ConfigurableWidget> | View>();
     this.rules.forEach(r => {
       if (r.view && r.targetKey) {
         keyToViewMap.set(r.targetKey, r.view);
@@ -53,7 +59,7 @@ class ReactiveFormDriver {
     });
 
     // 当前可见性状态 (初始化为全 false)
-    let currentVisibilityMap = new Map<PrefView<any>, boolean>();
+    let currentVisibilityMap = new Map<ConfigurableView<ConfigurableWidget> | View, boolean>();
     this.rules.forEach(r => { if (r.view) currentVisibilityMap.set(r.view, false); });
 
     let changed = true;
@@ -65,7 +71,7 @@ class ReactiveFormDriver {
       changed = false;
       loopCount++;
 
-      const nextVisibilityMap = new Map<PrefView<any>, boolean>();
+      const nextVisibilityMap = new Map<ConfigurableView<ConfigurableWidget> | View, boolean>();
 
       this.rules.forEach(rule => {
         if (!rule.view) return;
@@ -74,7 +80,7 @@ class ReactiveFormDriver {
         let isHidden = false;
 
         // 1. 检查 Hide (一票否决) - 仅依赖 State
-        for (const key of rule.hide) {
+        for (const key of rule.hides) {
           if (this.formState.get(key) === true) {
             isHidden = true;
             break;
@@ -83,10 +89,10 @@ class ReactiveFormDriver {
 
         // 2. 检查 Show (OR 逻辑) - 依赖 State + 依赖视图的【当前】可见性
         if (!isHidden) {
-          if (rule.show.length === 0) {
+          if (rule.shows.length === 0) {
             shouldBeVisible = true;
           } else {
-            for (const key of rule.show) {
+            for (const key of rule.shows) {
               const stateIsTrue = (this.formState.get(key) === true);
 
               if (!stateIsTrue) continue;
@@ -128,7 +134,11 @@ class ReactiveFormDriver {
     currentVisibilityMap.forEach((show, view) => {
       const target = show ? 0 : 8;
       if (view.getVisibility() !== target) {
-        view.setVisibility(target);
+        if ('widget' in view && view.widget) {
+          view.widget.setVisibility(target)
+        } else {
+          ui.run(() => view.setVisibility(target))
+        }
       }
     });
 

@@ -1,7 +1,7 @@
 
-import { AbstractPrefView } from "./PrefView";
+import { AbstractConfigurableView } from "./AbstractConfigurableView";
 
-export class PrefSpinner extends AbstractPrefView<PrefSpinner, JsSpinner & PrefView<PrefSpinner>> {
+export class PrefSpinner extends AbstractConfigurableView<PrefSpinner, JsSpinner & ConfigurableView<PrefSpinner>> {
   listeners: ((parent: any, view: View, position: number, id: number) => void)[] = [];
   
   protected keySuffix: string = "_spinner"
@@ -14,11 +14,12 @@ export class PrefSpinner extends AbstractPrefView<PrefSpinner, JsSpinner & PrefV
   public _onFinishInflation(view: JsSpinner): void {
     let _this = this
     let lastSelectItem = this.getSelectedItem()
+    this.driverInstance.setState(lastSelectItem, true)
     view.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener({
       onItemSelected: function (parent: JsSpinner, view: View, position: number, id: number) {
-        _this.setStorageValue(position)
         let selectedItem = parent.getSelectedItem()
         if(selectedItem != lastSelectItem) {
+          _this.setStorageValue(position)
            _this.driverInstance.setState(selectedItem, true)
            _this.driverInstance.setState(lastSelectItem, false)
            lastSelectItem = selectedItem

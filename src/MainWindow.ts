@@ -7,49 +7,49 @@ import { PrefSwitch } from "../component/PrefSwitch";
 export type MainWindowView = {
   viewPager: JsViewPager
   tabHost: JsTabLayout
-  模式: JsSpinner & PrefView<PrefSpinner>
-  开局闪退: PrefView<PrefSwitch>
-  执行次数: PrefView<PrefEnableNumInput>
-  选择关卡: PrefView<PrefEnableNumInput>
-  退出等级: PrefView<PrefEnableNumInput>
-  开始游戏: PrefView<PrefSwitch>
+  模式: JsSpinner & ConfigurableView<PrefSpinner>
+  开局闪退: ConfigurableView<PrefSwitch>
+  执行次数: ConfigurableView<PrefEnableNumInput>
+  选择关卡: ConfigurableView<PrefEnableNumInput>
+  退出等级: ConfigurableView<PrefEnableNumInput>
+  开始游戏: ConfigurableView<PrefSwitch>
   组队: View
   组队_功能: View
-  enable_组队: PrefView<PrefSwitch>
-  队长: PrefView<PrefSwitch>
-  队友信息: PrefView<View>
-  自动邀请: PrefView<PrefSwitch>
-  自动接受邀请: PrefView<PrefSwitch>
+  enable_组队: ConfigurableView<PrefSwitch>
+  队长: ConfigurableView<PrefSwitch>
+  队友信息: View
+  自动邀请: ConfigurableView<PrefSwitch>
+  自动接受邀请: ConfigurableView<PrefSwitch>
   队友名称: JsTextView
   获取队友信息: View
-  超时退出: PrefView<PrefEnableNumInput>
+  超时退出: ConfigurableView<PrefEnableNumInput>
   启动: View
   最小化: View
   退出: View
-  识别技能: PrefView<PrefSpinner>
-  子弹_seekbar: PrefView<PrefNumSeekBar>
-  元素子弹_seekbar: PrefView<PrefNumSeekBar>
-  温压弹_seekbar: PrefView<PrefNumSeekBar>
-  干冰弹_seekbar: PrefView<PrefNumSeekBar>
-  电磁穿刺_seekbar: PrefView<PrefNumSeekBar>
-  装甲车_seekbar: PrefView<PrefNumSeekBar>
-  冰暴发生器_seekbar: PrefView<PrefNumSeekBar>
-  旋风加农_seekbar: PrefView<PrefNumSeekBar>
-  燃油弹_seekbar: PrefView<PrefNumSeekBar>
+  识别技能: ConfigurableView<PrefSpinner>
+  子弹_seekbar: ConfigurableView<PrefNumSeekBar>
+  元素子弹_seekbar: ConfigurableView<PrefNumSeekBar>
+  温压弹_seekbar: ConfigurableView<PrefNumSeekBar>
+  干冰弹_seekbar: ConfigurableView<PrefNumSeekBar>
+  电磁穿刺_seekbar: ConfigurableView<PrefNumSeekBar>
+  装甲车_seekbar: ConfigurableView<PrefNumSeekBar>
+  冰暴发生器_seekbar: ConfigurableView<PrefNumSeekBar>
+  旋风加农_seekbar: ConfigurableView<PrefNumSeekBar>
+  燃油弹_seekbar: ConfigurableView<PrefNumSeekBar>
   重置技能优先级: View
-  邮件: PrefView<PrefSwitch>
-  好友_领取体力: PrefView<PrefSwitch>
-  好友_一键赠送: PrefView<PrefSwitch>
-  先锋宝藏_特惠战令: PrefView<PrefSwitch>
-  先锋宝藏_免费抽: PrefView<PrefSwitch>
-  碧海凉夏_免费抽: PrefView<PrefSwitch>
-  作战计划_签到: PrefView<PrefSwitch>
-  寰球救援_领票: PrefView<PrefSwitch>
-  商店_超时空军团兵碎片: PrefView<PrefSwitch>
-  食堂: PrefView<PrefSwitch>
-  军团_每日一刀: PrefView<PrefSwitch>
-  军团_异域挑战: PrefView<PrefSwitch>
-  军团_军团商店: PrefView<PrefSwitch>
+  邮件: ConfigurableView<PrefSwitch>
+  好友_领取体力: ConfigurableView<PrefSwitch>
+  好友_一键赠送: ConfigurableView<PrefSwitch>
+  先锋宝藏_特惠战令: ConfigurableView<PrefSwitch>
+  先锋宝藏_免费抽: ConfigurableView<PrefSwitch>
+  碧海凉夏_免费抽: ConfigurableView<PrefSwitch>
+  作战计划_签到: ConfigurableView<PrefSwitch>
+  寰球救援_领票: ConfigurableView<PrefSwitch>
+  商店_超时空军团兵碎片: ConfigurableView<PrefSwitch>
+  食堂: ConfigurableView<PrefSwitch>
+  军团_每日一刀: ConfigurableView<PrefSwitch>
+  军团_异域挑战: ConfigurableView<PrefSwitch>
+  军团_军团商店: ConfigurableView<PrefSwitch>
   开始任务: View
   兑换码: View
 }

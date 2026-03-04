@@ -1,6 +1,6 @@
-import { AbstractPrefView } from "./PrefView";
+import { AbstractConfigurableView } from "./AbstractConfigurableView";
 
-export class PrefNumInput extends AbstractPrefView<PrefNumInput, JsEditText & PrefView<PrefNumInput>> {
+export class PrefNumInput extends AbstractConfigurableView<PrefNumInput, JsEditText & ConfigurableView<PrefNumInput>> {
   protected min?: number;
   protected max?: number
   protected keySuffix: string = "_input"
