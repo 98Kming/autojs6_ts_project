@@ -1,6 +1,8 @@
 
 import '../layout/layout.xml'; //触发监听
 import { GameType, mainWindow, smallWindow } from './global';
+import { 兑换码 } from './model/兑换码';
+import { 日常任务 } from './model/日常任务';
 import { PageRoute } from './pages/public';
 import { page_军团商店 } from './pages/军团/军团商店';
 import { page_军团首领奖励 } from './pages/军团/军团首领奖励';
@@ -23,7 +25,10 @@ ui.run(() => {
 mainWindow.window.启动.setOnClickListener(new android.view.View.OnClickListener({
   onClick: () => {
     start(() => {
-      
+      if (mainWindow.window.tabHost.getSelectedTabPosition() == 2) {
+        日常任务.start()
+        return
+      }
     })
   }
 }))
@@ -39,6 +44,11 @@ mainWindow.window.退出.setOnClickListener(new android.view.View.OnClickListene
     exit()
   }
 }))
+mainWindow.window.兑换码.setOnClickListener(new android.view.View.OnClickListener({
+  onClick: () => start(() => {
+    兑换码.start()
+  })
+}))
 function start(fun: () => void) {
   smallWindow.show("停止")
   threads.start(() => {
@@ -50,9 +60,9 @@ function start(fun: () => void) {
       }
       fun()
     } catch (e: any) {
-      log(e.javaException != "com.stardust.autojs.runtime.exception.ScriptInterruptedException", e)
+      log(e.javaException == "com.stardust.autojs.runtime.exception.ScriptInterruptedException", e)
     } finally {
-      smallWindow.show("主界面")
+      smallWindow.close()
     }
   })
 }

@@ -21,7 +21,7 @@ export class SmallWindow extends FloatWindow<{ btn: View & JsButton }> {
   close() {
     ui.run(() => {
       threads.shutDownAll()
-      this.hide()
+      this.show('主界面')
     })
   }
 

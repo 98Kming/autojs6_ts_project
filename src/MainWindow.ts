@@ -37,19 +37,19 @@ export type MainWindowView = {
   旋风加农_seekbar: ConfigurableView<PrefNumSeekBar>
   燃油弹_seekbar: ConfigurableView<PrefNumSeekBar>
   重置技能优先级: View
-  邮件: ConfigurableView<PrefSwitch>
-  好友_领取体力: ConfigurableView<PrefSwitch>
-  好友_一键赠送: ConfigurableView<PrefSwitch>
-  先锋宝藏_特惠战令: ConfigurableView<PrefSwitch>
-  先锋宝藏_免费抽: ConfigurableView<PrefSwitch>
-  碧海凉夏_免费抽: ConfigurableView<PrefSwitch>
-  作战计划_签到: ConfigurableView<PrefSwitch>
-  寰球救援_领票: ConfigurableView<PrefSwitch>
-  商店_超时空军团兵碎片: ConfigurableView<PrefSwitch>
-  食堂: ConfigurableView<PrefSwitch>
-  军团_每日一刀: ConfigurableView<PrefSwitch>
-  军团_异域挑战: ConfigurableView<PrefSwitch>
-  军团_军团商店: ConfigurableView<PrefSwitch>
+  邮件: ConfigurableView<PrefSwitch> & JsCheckBox
+  好友_领取体力: ConfigurableView<PrefSwitch> & JsCheckBox
+  好友_一键赠送: ConfigurableView<PrefSwitch> & JsCheckBox
+  先锋宝藏_特惠战令: ConfigurableView<PrefSwitch> & JsCheckBox
+  先锋宝藏_免费抽: ConfigurableView<PrefSwitch> & JsCheckBox
+  碧海凉夏_免费抽: ConfigurableView<PrefSwitch> & JsCheckBox
+  作战计划_签到: ConfigurableView<PrefSwitch> & JsCheckBox
+  寰球救援_领票: ConfigurableView<PrefSwitch> & JsCheckBox
+  商店_超时空军团兵碎片: ConfigurableView<PrefSwitch> & JsCheckBox
+  食堂: ConfigurableView<PrefSwitch> & JsCheckBox
+  军团_每日一刀: ConfigurableView<PrefSwitch> & JsCheckBox
+  军团_异域挑战: ConfigurableView<PrefSwitch> & JsCheckBox
+  军团_军团商店: ConfigurableView<PrefSwitch> & JsCheckBox
   开始任务: View
   兑换码: View
 }

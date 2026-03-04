@@ -299,3 +299,25 @@ class UnknownPage extends BasePage {
 }
 export const unknownPage = new UnknownPage()
 
+class Page_重新连接 extends BasePage {
+  static colors_重新连接_多点: colorPaths = [[109, 30, '#5d3105'], [6, 22, '#4d2a07'], [124, 12, '#39220a'], [46, 55, '#ffc138'], [31, 2, '#ffbc34'], [199, 34, '#ffa813'], [35, 55, '#ffc43c'], [97, 32, '#febc30'], [108, 21, '#4b2908'], [87, 19, '#472808'], [106, 38, '#6d3803'], [56, 30, '#5d3105'], [67, 21, '#4b2907'], [29, 1, '#ffbb33'], [107, 54, '#ffad25'], [146, 41, '#ffb723'], [175, 45, '#7b3e02'], [138, 1, '#ffb722'], [191, 57, '#ffa514'], [89, 21, '#4b2907'], [178, 54, '#ffb019'], [78, 27, '#572f06'], [198, 53, '#fea315'], [63, 35, '#673504'], [159, 19, '#472808'], [131, 21, '#4b2908'], [176, 57, '#ffb21d'], [200, 18, '#ffa914'], [33, 54, '#ffc33c']]
+  static colors_重新连接 = '#ffc239'
+  name: string = "Page_重新连接"
+  重新连接_point?: OpenCV.Point
+  is(img: Image): boolean {
+    let point = images.findMultiColors(img, Page_重新连接.colors_重新连接, Page_重新连接.colors_重新连接_多点,
+      {
+        region: [img.getWidth() * 0.3, img.getHeight() * 0.5, img.getWidth() * 0.3, img.getHeight() * 0.3],
+        threshold: 26
+      })
+    if (point) {
+      this.重新连接_point || (this.重新连接_point = point)
+      return true
+    }
+    return false
+  }
+  back(): boolean {
+    return this.click(this.重新连接_point)
+  }
+}
+export const page_重新连接 = new Page_重新连接()
