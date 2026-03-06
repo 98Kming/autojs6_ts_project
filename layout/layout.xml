@@ -39,15 +39,20 @@
     </vertical>
     <vertical layout_width="match_parent" layout_height="wrap_content" padding="16">
       <pref-switch id="识别技能" text="识别技能" layoutDirection="rtl" />
-      <pref-num-seekbar id="子弹_seekbar" text="子弹" min="0" max="100" progress="100"/>
-      <pref-num-seekbar id="元素子弹_seekbar" text="元素子弹" min="0" max="1" progress="1"/>
-      <pref-num-seekbar id="温压弹_seekbar" text="温压弹" min="0" max="100" progress="98"/>
-      <pref-num-seekbar id="干冰弹_seekbar" text="干冰弹" min="0" max="100" progress="95"/>
-      <pref-num-seekbar id="电磁穿刺_seekbar" text="电磁穿刺" min="0" max="100" progress="93"/>
-      <pref-num-seekbar id="装甲车_seekbar" text="装甲车" min="0" max="100" progress="99"/>
-      <pref-num-seekbar id="冰暴发生器_seekbar" text="冰暴发生器" min="0" max="100" progress="94"/>
-      <pref-num-seekbar id="旋风加农_seekbar" text="旋风加农" min="0" max="100" progress="97"/>
-      <pref-num-seekbar id="燃油弹_seekbar" text="燃油弹" min="0" max="100" progress="96"/>
+      <scroll layout_width="match_parent" layout_weight="1">
+        <vertical>
+          <pref-num-seekbar id="子弹_seekbar" text="子弹" min="0" max="100" progress="100"/>
+          <pref-num-seekbar id="元素子弹_seekbar" text="元素子弹" min="0" max="100" progress="100" step="100"/>
+          <pref-num-seekbar id="温压弹_seekbar" text="温压弹" min="0" max="100" progress="98"/>
+          <pref-num-seekbar id="干冰弹_seekbar" text="干冰弹" min="0" max="100" progress="95"/>
+          <pref-num-seekbar id="电磁穿刺_seekbar" text="电磁穿刺" min="0" max="100" progress="93"/>
+          <pref-num-seekbar id="装甲车_seekbar" text="装甲车" min="0" max="100" progress="99"/>
+          <pref-num-seekbar id="冰暴发生器_seekbar" text="冰暴发生器" min="0" max="100" progress="94"/>
+          <pref-num-seekbar id="旋风加农_seekbar" text="旋风加农" min="0" max="100" progress="97"/>
+          <pref-num-seekbar id="燃油弹_seekbar" text="燃油弹" min="0" max="100" progress="96"/>
+          <pref-num-seekbar id="无人机_seekbar" text="无人机" min="0" max="100" progress="96"/>
+        </vertical>
+      </scroll>
       <horizontal>
         <button layout_weight="1" id="重置技能优先级">重置技能优先级</button>
       </horizontal>

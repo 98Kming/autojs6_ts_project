@@ -27,15 +27,16 @@ export type MainWindowView = {
   最小化: View
   退出: View
   识别技能: ConfigurableView<PrefSpinner>
-  子弹_seekbar: ConfigurableView<PrefNumSeekBar>
-  元素子弹_seekbar: ConfigurableView<PrefNumSeekBar>
-  温压弹_seekbar: ConfigurableView<PrefNumSeekBar>
-  干冰弹_seekbar: ConfigurableView<PrefNumSeekBar>
-  电磁穿刺_seekbar: ConfigurableView<PrefNumSeekBar>
-  装甲车_seekbar: ConfigurableView<PrefNumSeekBar>
-  冰暴发生器_seekbar: ConfigurableView<PrefNumSeekBar>
-  旋风加农_seekbar: ConfigurableView<PrefNumSeekBar>
-  燃油弹_seekbar: ConfigurableView<PrefNumSeekBar>
+  子弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  元素子弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  温压弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  干冰弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  电磁穿刺_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  装甲车_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  冰暴发生器_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  旋风加农_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  燃油弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
+  无人机_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
   重置技能优先级: View
   邮件: ConfigurableView<PrefSwitch> & JsCheckBox
   好友_领取体力: ConfigurableView<PrefSwitch> & JsCheckBox

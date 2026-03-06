@@ -2,6 +2,7 @@
 import '../layout/layout.xml'; //触发监听
 import { GameType, mainWindow, smallWindow } from './global';
 import { 兑换码 } from './model/兑换码';
+import { skillStrategy } from './model/技能策略';
 import { 日常任务 } from './model/日常任务';
 import { PageRoute } from './pages/public';
 import { page_军团商店 } from './pages/军团/军团商店';
@@ -42,6 +43,20 @@ mainWindow.window.退出.setOnClickListener(new android.view.View.OnClickListene
   onClick: () => {
     clearInterval(x)
     exit()
+  }
+}))
+mainWindow.window.重置技能优先级.setOnClickListener(new android.view.View.OnClickListener({
+  onClick: () => {
+    mainWindow.window.子弹_seekbar.widget.reset()
+    mainWindow.window.元素子弹_seekbar.widget.reset()
+    mainWindow.window.温压弹_seekbar.widget.reset()
+    mainWindow.window.干冰弹_seekbar.widget.reset()
+    mainWindow.window.电磁穿刺_seekbar.widget.reset()
+    mainWindow.window.装甲车_seekbar.widget.reset()
+    mainWindow.window.冰暴发生器_seekbar.widget.reset()
+    mainWindow.window.旋风加农_seekbar.widget.reset()
+    mainWindow.window.燃油弹_seekbar.widget.reset()
+    mainWindow.window.无人机_seekbar.widget.reset()
   }
 }))
 mainWindow.window.兑换码.setOnClickListener(new android.view.View.OnClickListener({

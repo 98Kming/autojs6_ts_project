@@ -8,6 +8,7 @@ export type PrefNumSeekBarView = {
 export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,PrefNumSeekBarView> {
   // 用于记录原始进度，方便在用户修改后进行比较
   originalProgress: number = 0;
+  step: number = 1;
   modify: boolean = false; // 标记是否正在修改，避免循环调用
   protected keySuffix: string = "_num_seekbar"
   constructor() {
@@ -31,6 +32,10 @@ export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,Pref
       (view, _, value) => {
         this.originalProgress = value
       })
+      this.defineAttr("step",
+      (view, _, value) => {
+        this.step = value
+      })
   }
 
 
@@ -38,6 +43,11 @@ export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,Pref
     let _this = this
     view.seekbar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener({
       onProgressChanged: (seekbar: JsSeekBar, progress: number) => {
+        let corrected = Math.round(progress / this.step) * this.step
+        if(corrected !== progress) {
+          seekbar.setProgress(corrected)
+          return
+        }
         if (!_this.modify) {
           view.input.setText(progress + "")
         }
@@ -63,11 +73,10 @@ export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,Pref
         _this.modify = false
       },
     }))
-    this.loadPrefValue()
   }
 
   loadPrefValue(): void {
-    let progress = this.getStorageValue()
+    let progress = this.getStorageValue() || this.originalProgress
     if(progress) {
       this.view.seekbar.setProgress(progress)
       this.view.input.widget.setKey(this.getKey())
