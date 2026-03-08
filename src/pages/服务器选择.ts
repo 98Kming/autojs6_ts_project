@@ -43,9 +43,9 @@ class Page_服务器选择 extends BasePage {
       // 查询选中项下方的第一个选项
       const nextY = this.findVerticalColorFirstPointY(x, selectedY + 10, selectedY + 210, 10, this.nextSelectedColor, 16, img)
       if (nextY) {
-        const tmp = images.clip(img, x, nextY, 200, 100)
-        const result = ocr_zh(tmp)
-        tmp.recycle()
+        const temp = images.clip(img, x, nextY, 200, 100)
+        const result = ocr_zh(temp)
+        temp.recycle()
         log("服务器", x, nextY, result.text)
         this.clickPoint(x, nextY + 30)
         sleep(1000)
