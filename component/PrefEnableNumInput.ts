@@ -37,4 +37,13 @@ export class PrefEnableNumInput extends AbstractConfigurableView<PrefEnableNumIn
     this.view.switch.widget.setKey(this.getKey())
     this.view.switch.widget.loadPrefValue()
    }
+
+   getValue(): number | null{
+    let value = this.view.input.getText()
+    return this.isChecked() && value ? Number(value) : null
+   }
+
+   isChecked() : boolean {
+    return this.view.switch.isChecked()
+   }
 }

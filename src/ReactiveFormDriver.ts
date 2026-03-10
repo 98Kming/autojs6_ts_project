@@ -42,7 +42,7 @@ class ReactiveFormDriver {
     this.refreshVisibility();
   }
 
-  
+
 
   /**
    * state只代表是否选中，还需要判断show和hide中的视图是否显示
@@ -79,9 +79,24 @@ class ReactiveFormDriver {
         let shouldBeVisible = false;
         let isHidden = false;
 
-        // 1. 检查 Hide (一票否决) - 仅依赖 State
+        // 1. 检查 Hide (一票否决) - 依赖 State + 依赖视图的【当前】可见性
+        // 1. 检查 Hide (一票否决) - 依赖 State + 依赖视图的【当前】可见性
         for (const key of rule.hides) {
-          if (this.formState.get(key) === true) {
+          const stateIsTrue = this.formState.get(key) === true;
+          if (!stateIsTrue) continue;
+
+          // 判断 key 是否对应一个实际的 View（即是否是控件 key）
+          const providerView = keyToViewMap.get(key);
+
+          if (providerView) {
+            // 是控件 key：必须 visible + checked 才 hide
+            const isProviderVisible = currentVisibilityMap.get(providerView) || false;
+            if (isProviderVisible) {
+              isHidden = true;
+              break;
+            }
+          } else {
+            // 是纯状态 key（如 GameType.xxx）：只要 checked 就 hide
             isHidden = true;
             break;
           }

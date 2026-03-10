@@ -21,8 +21,8 @@ export abstract class AbstractConfigurableView<WIDGET extends AbstractConfigurab
   abstract _onFinishInflation(view: VIEW): void
 
   onFinishInflation(view: VIEW): void {
-    this.loadPrefValue()
     this._onFinishInflation(view)
+    this.loadPrefValue()
   }
 
   getKey(): string {
