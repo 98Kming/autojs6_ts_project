@@ -16,13 +16,12 @@ export class SmallWindow extends FloatWindow<{ btn: View & JsButton }> {
 
       },
     }))
+    this.draggable()
   }
 
   close() {
-    ui.run(() => {
-      threads.shutDownAll()
-      this.show('主界面')
-    })
+    threads.shutDownAll()
+    this.show('主界面')
   }
 
   show(text: string) {
@@ -34,7 +33,9 @@ export class SmallWindow extends FloatWindow<{ btn: View & JsButton }> {
   }
 
   hide() {
-    this.mView.setVisibility(8)
-    this.mainWindow instanceof MainWindow ? (this.mainWindow as MainWindow).show() : launch(context.getPackageName())
+    ui.run(() => {
+      this.mView.setVisibility(8)
+      this.mainWindow instanceof MainWindow ? (this.mainWindow as MainWindow).show() : launch(context.getPackageName())
+    })
   }
 }

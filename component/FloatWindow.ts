@@ -40,7 +40,7 @@ export abstract class FloatWindow<VIEW> {
             break
           case android.view.MotionEvent.ACTION_UP:
             if (Math.abs(event.getRawY() - downY) < 10 && Math.abs(event.getRawX() - downX) < 10) {
-              view.callOnClick
+              view.callOnClick()
             }
         }
         return true
