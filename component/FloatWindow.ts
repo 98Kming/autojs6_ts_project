@@ -105,7 +105,7 @@ export abstract class FloatWindow<VIEW> {
         if (hasFocus) {
           _this.focusView = view;
         }
-        listener.onFocusChange(v, hasFocus)
+        listener?.onFocusChange(v, hasFocus)
       }
     })
     )
