@@ -5,7 +5,7 @@ export type PrefNumSeekBarView = {
   seekbar: JsSeekBar,
   input: JsEditText & ConfigurableView<PrefNumInput>
 }
-export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,PrefNumSeekBarView> {
+export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar, PrefNumSeekBarView> {
   // 用于记录原始进度，方便在用户修改后进行比较
   originalProgress: number = 0;
   step: number = 1;
@@ -13,7 +13,6 @@ export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,Pref
   protected keySuffix: string = "_num_seekbar"
   constructor() {
     super();
-
     this.defineAttr("text",
       (view, _, value) => {
         view.text.setText(value)
@@ -32,41 +31,45 @@ export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,Pref
       (view, _, value) => {
         this.originalProgress = value
       })
-      this.defineAttr("step",
+    this.defineAttr("step",
       (view, _, value) => {
         this.step = value
       })
   }
 
+  onViewCreated(view: View) {
+    this.setPraentView(view)
+  }
 
   _onFinishInflation(view: PrefNumSeekBarView): void {
+    this.clearPraentView()
     let _this = this
     view.seekbar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener({
       onProgressChanged: (seekbar: JsSeekBar, progress: number) => {
         let corrected = Math.round(progress / this.step) * this.step
-        if(corrected !== progress) {
+        if (corrected !== progress) {
           seekbar.setProgress(corrected)
           return
         }
         if (!_this.modify) {
           view.input.setText(progress + "")
         }
-        this.setStorageValue(progress)
+        _this.setStorageValue(progress)
       },
-      onStartTrackingTouch: (seekbar: JsSeekBar) => {},
-      onStopTrackingTouch: (seekbar: JsSeekBar) => {},
+      onStartTrackingTouch: (seekbar: JsSeekBar) => { },
+      onStopTrackingTouch: (seekbar: JsSeekBar) => { },
     }));
     view.input.addTextChangedListener(new android.text.TextWatcher({
-      beforeTextChanged: function (s: string, start: number, count: number, after: number): void {},
-      onTextChanged: function (s: string, start: number, before: number, count: number): void {},
+      beforeTextChanged: function (s: string, start: number, count: number, after: number): void { },
+      onTextChanged: function (s: string, start: number, before: number, count: number): void { },
       afterTextChanged: function (editable: android.text.Editable): void {
-        if(!editable || !editable.toString()) {
+        if (!editable || !editable.toString()) {
           return
         }
         _this.modify = true
-        let value:string = editable.toString()
-        let progress:number = parseInt(value)
-        if(isNaN(progress)) {
+        let value: string = editable.toString()
+        let progress: number = parseInt(value)
+        if (isNaN(progress)) {
           progress = 0
         }
         view.seekbar.setProgress(progress)
@@ -76,12 +79,13 @@ export class PrefNumSeekBar extends AbstractConfigurableView<PrefNumSeekBar,Pref
   }
 
   loadPrefValue(): void {
-    let progress = this.getStorageValue() || this.originalProgress
-    if(progress) {
-      this.view.seekbar.setProgress(progress)
-      this.view.input.widget.setKey(this.getKey())
-      this.view.input.widget.loadPrefValue()
+    let progress = this.getStorageValue()
+    if(progress == null) {
+      progress = this.originalProgress
     }
+    this.view.seekbar.setProgress(progress)
+    this.view.input.widget.setKey(this.getKey())
+    this.view.input.widget.loadPrefValue()
   }
   render(): string {
     return `<horizontal>

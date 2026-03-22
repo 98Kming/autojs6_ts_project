@@ -74,7 +74,7 @@ _onFinishInflation(view: JsEditText & android.view.ViewProtoerty): void {
   loadPrefValue(): void {
     let editText = this.view as unknown as JsEditText
     let value = this.getStorageValue()
-    value && editText.setText(value + "")
+    value != null && editText.setText(value + "")
   }
 
   setMin(min: number) {

@@ -7,7 +7,13 @@ export type PrefEnableNumInputView = {
 }
 export class PrefEnableNumInput extends AbstractConfigurableView<PrefEnableNumInput,PrefEnableNumInputView> {
 
-  _onFinishInflation(view: PrefEnableNumInputView): void {}
+  onViewCreated(view: View) {
+    this.setPraentView(view)
+  }
+  
+  _onFinishInflation(view: PrefEnableNumInputView): void {
+    this.clearPraentView()
+  }
 
   constructor() { 
     super();

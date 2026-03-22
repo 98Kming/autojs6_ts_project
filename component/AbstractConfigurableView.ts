@@ -8,6 +8,7 @@ export abstract class AbstractConfigurableView<WIDGET extends AbstractConfigurab
   private pref?: Internal.LocalStorage
   protected driverInstance = driverInstance
   view!: VIEW & ConfigurableView<WIDGET>
+  private static parentView: View | null = null
   constructor() {
     super();
     ui.Widget.call(this);
@@ -22,7 +23,9 @@ export abstract class AbstractConfigurableView<WIDGET extends AbstractConfigurab
 
   onFinishInflation(view: VIEW): void {
     this._onFinishInflation(view)
-    this.loadPrefValue()
+    if (AbstractConfigurableView.parentView == null || AbstractConfigurableView.parentView == view) {
+      this.loadPrefValue()
+    }
   }
 
   getKey(): string {
@@ -70,5 +73,13 @@ export abstract class AbstractConfigurableView<WIDGET extends AbstractConfigurab
   }
   getVisibility(): number {
     return this.view.getVisibility()
+  }
+  protected setPraentView(parentView: View) {
+    if (AbstractConfigurableView.parentView == null) {
+      AbstractConfigurableView.parentView = parentView
+    }
+  }
+  protected clearPraentView() {
+    AbstractConfigurableView.parentView = null
   }
 }
