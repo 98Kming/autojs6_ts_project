@@ -7,7 +7,7 @@ class Page_军团商店 extends BasePage {
 
   name: string = "Page_军团商店";
 
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     const point = images.findImageInRegion(img, Page_军团商店.img_寰球救援入场券,
       0, screen.height * 0.2, screen.width * 0.4, screen.height * 0.5);
     return !!point;

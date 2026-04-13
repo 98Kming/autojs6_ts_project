@@ -10,7 +10,7 @@ class Page_异域挑战 extends BasePage {
 
   name: string = "Page_异域挑战";
   private 扫荡_point?: OpenCV.Point | null
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     return !!images.findImageInRegion(img, Page_异域挑战.img_异域挑战_强化引擎,
       0, screen.height * 0.5, screen.width * 0.4, screen.height * 0.2)
   }

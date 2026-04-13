@@ -15,7 +15,7 @@ class Page_基地 extends BasePage {
   static colors_基地_历练大厅 = '#231d1d'
   static img_基地_食堂 = images.read("./images/基地_食堂.png")
   name: string = "Page_基地"
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findMultiColors(img, Page_基地.colors_基地_selected, Page_基地.colors_基地_selected_多点, {
       region: [screen.width * 0.5, screen.height * 0.8, screen.width * 0.5, screen.height * 0.2],
       threshold: 26,

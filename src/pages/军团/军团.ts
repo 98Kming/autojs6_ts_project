@@ -12,7 +12,7 @@ class Page_军团 extends BasePage {
   static img_军团商店 = images.read("./images/军团_军团商店.png")
   static img_异域挑战 = images.read("./images/军团_异域挑战.png")
   name: string = "Page_军团"
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_军团.img_军团_white,
       screen.width * 0.7, screen.height * 0.9, screen.width * 0.3, screen.height * 0.1)
     return !!point && colors.isSimilar(images.pixel(img, screen.width / 2, screen.height - 10), -12505556)

@@ -4,7 +4,7 @@ import { BasePage, img_活动_免费 } from "../public"
 class Page_碧海凉夏 extends BasePage {
   static img_碧海凉夏 = images.read("./images/战斗_碧海凉夏.png")
   name: string = 'Page_碧海凉夏'
-  is = (img: Image) => {
+  is = (img: ImageWrapper) => {
     return !!images.findImageInRegion(img, Page_碧海凉夏.img_碧海凉夏,
       screen.width * 0.7, screen.height * 0.1, screen.width * 0.3, screen.height * 0.3)
   }

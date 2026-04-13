@@ -7,14 +7,14 @@ class Page_战斗_下拉菜单 extends BasePage {
   static img_邮件 = images.read("./images/战斗_下拉菜单_邮件.png")
   static img_未领邮件 = images.read("./images/战斗_下拉菜单_未领邮件.png")
   name: string = "Page_战斗_下拉菜单"
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_战斗_下拉菜单.img_邮件,
       screen.width * 0.7, screen.height * 0.15, screen.width * 0.2, screen.height * 0.2)
     return !!point
   }
 
   back(): boolean {
-    return page_战斗.click_下拉菜单()
+    return this.clickPoint(screen.width * 0.5, screen.height * 0.5)
   }
 
   click_邮件(): boolean {

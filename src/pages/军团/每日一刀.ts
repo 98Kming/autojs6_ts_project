@@ -10,7 +10,7 @@ class Page_每日一刀 extends BasePage {
 
   name: string = "Page_每日一刀";
 
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     const point = images.findImageInRegion(img,Page_每日一刀.img_每日一刀,
       screen.width * 0.2,screen.height * 0.6,screen.width * 0.6,screen.height * 0.3
     );
@@ -25,7 +25,6 @@ class Page_每日一刀 extends BasePage {
     const point = images.findImageInRegion(screen.capture(),Page_每日一刀.img_砍一刀,
       screen.width * 0.2,screen.height * 0.8,screen.width * 0.6,screen.height * 0.2
     );
-    console.log("点击砍一刀",point);
     return this.click(point);
   }
 
@@ -35,7 +34,7 @@ class Page_每日一刀 extends BasePage {
       screen.width * 0.2,screen.height * 0.8,screen.width * 0.6,screen.height * 0.2
     );
     if(this.click(zeroBuyPoint)) {
-      sleep(200);
+      sleep(500);
      return this.click(确定_point());
     }
     return false;

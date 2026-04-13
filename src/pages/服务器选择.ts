@@ -5,7 +5,7 @@ class Page_服务器选择 extends BasePage {
   static img_服务器选择 = images.read("./images/服务器选择.png")
   name: string = "Page_服务器选择"
   private 服务器选择_point!: OpenCV.Point
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_服务器选择.img_服务器选择,
       screen.width * 0.25, 0, screen.width * 0.55, screen.height * 0.3)
     if (point) {
@@ -78,7 +78,7 @@ class Page_服务器选择 extends BasePage {
    * @param threshold 颜色阈值
    * @param img 截图（复用，避免重复截图）
    */
-  findVerticalColorFirstPointY(x: number, topY: number, downY: number, interval: number, color: OmniColor, threshold: number = 0, img?: Image): number | null {
+  findVerticalColorFirstPointY(x: number, topY: number, downY: number, interval: number, color: OmniColor, threshold: number = 0, img?: ImageWrapper): number | null {
     const captureImg = img || screen.capture()
     while (topY < downY) {
       if (colors.isSimilar(color, images.pixel(captureImg, x, topY), threshold)) {

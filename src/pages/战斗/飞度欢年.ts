@@ -6,7 +6,7 @@ class Page_飞度欢年 extends BasePage {
   static img_团圆留念 = images.read("./images/飞度欢年_团圆留念.png")
   name: string = "Page_飞度欢年"
   private 燃梦对撞_point?: OpenCV.Point
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_飞度欢年.img_燃梦对撞, screen.width * 0.6,
       screen.height * 0.1, screen.width * 0.4, screen.height * 0.4)
     if (point) {
@@ -39,7 +39,7 @@ class Page_燃梦对撞 extends BasePage {
   static img_燃梦对撞_免费 = images.read("./images/飞度欢年_燃梦对撞_免费.png")
   static img_燃梦对撞_抽5次 = images.read("./images/飞度欢年_燃梦对撞_抽5次.png")
   name: string = "Page_燃梦对撞"
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_燃梦对撞.img_燃梦对撞_抽5次,
       screen.width * 0.5, screen.height * 0.7, screen.width * 0.2, screen.height * 0.2)
     if (point) {
@@ -59,7 +59,7 @@ class Page_团圆留念 extends BasePage {
   static img_团圆留念_第 = images.read("./images/飞度欢年_团圆留念_第.png")
   static img_团圆留念_签到 = images.read("./images/飞度欢年_团圆留念_签到.png")
   name: string = "Page_团圆留念"
-  is(img: Image): boolean {
+  is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_团圆留念.img_团圆留念_第,
       0, screen.height * 0.6, screen.width * 0.2, screen.height * 0.3)
     return !!point
