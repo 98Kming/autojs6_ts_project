@@ -5,7 +5,7 @@ const AdaptiveProjectPlugin = require("./plugin/adaptive");
 module.exports = {
   entry: {
     main: path.resolve(__dirname, "./src/main.ts"),
-    //main: path.resolve(__dirname, "./test/route.ts"),
+    //main: path.resolve(__dirname, "./test/探索2.ts"),
   },
 
   output: {

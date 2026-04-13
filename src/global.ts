@@ -15,9 +15,21 @@ ui.registerWidget("pref-num-seekbar", () => new PrefNumSeekBar());
 ui.registerWidget("pref-spinner", () => new PrefSpinner());
 
 export const mainWindow = new MainWindow()
-let _ui = mainWindow.window
 export const smallWindow = new SmallWindow(mainWindow)
 
 export enum GameType { 普通关卡 = '普通关卡', 精英关卡 = '精英关卡', 寰球救援 = '寰球救援', 元素试炼 = '元素试炼', 寰球远征_准备 = '寰球远征_准备' }
 
-
+export abstract class GameConfig {
+  abstract type: GameType
+  runNum: number = -1 // 执行次数，-1为一直执行
+  selectStage: number = 0 // 选择的关卡，0为默认
+  exitLevel: number = 0 // 提前退出等级，99为不提前退出
+  timeOut: number = 0 // 超时退出时间
+  abstract enableStart: boolean // 开始游戏
+  enableTeam: boolean = false
+  isLeader: boolean = false
+  invite: boolean = false
+  acceptInvite = false
+  teammate?: Teammate
+  identifySkill = false // 识别技能
+}
