@@ -1,4 +1,3 @@
-import { cache, config } from "webpack"
 import { mainWindow } from "../global"
 type Weight = {
   text: string,
@@ -21,9 +20,9 @@ const STRATEGY: Skill[] = []
 STRATEGY.push({ match: /.*回.*生命.*/, weight: 10000, priority: 1, type: SKILL_TYPE.其他 })// [分裂子弹四射 子弹命中后,生成4个次级子弹并向4个方向发射]
 STRATEGY.push({ match: /.*分裂子.*生.*/, weight: 1000, priority: 1, type: SKILL_TYPE.子弹 })// [分裂子弹四射 子弹命中后,生成4个次级子弹并向4个方向发射]
 STRATEGY.push({ match: /.*压.*生命.*/, weight: 1000, priority: 1, type: SKILL_TYPE.温压弹 })// [热能焚身 温压弹赋予的燃烧状态额外追加3%目标的最大生命值伤害]
-STRATEGY.push({ match: /(.*焦[土士]策略.*)(.*车.*火.*)/, weight: 1000, priority: 1, type: SKILL_TYPE.装甲车 })// [焦土策略 将装甲车前方涂上焦油点火，可以引燃怪物]
+STRATEGY.push({ match: /(.*焦.策略.*)(.*车.*火.*)/, weight: 1000, priority: 1, type: SKILL_TYPE.装甲车 })// [焦土策略 将装甲车前方涂上焦油点火，可以引燃怪物]
 
-STRATEGY.push({ match: /.*连发.*数.*/, weight: 1000, priority: 2, type: SKILL_TYPE.子弹 })// [连发 每次射击连发数+1，伤害-20%] [连发+ 每次射击连发数+1]
+STRATEGY.push({ match: /.*每.*发.*数.*/, weight: 1000, priority: 2, type: SKILL_TYPE.子弹 })// [连发 每次射击连发数+1，伤害-20%] [连发+ 每次射击连发数+1]
 STRATEGY.push({ match: /.*学.*压[弹彈].*/, weight: 1000, priority: 2, type: SKILL_TYPE.温压弹 })// [温压弹 学习温压弹]
 STRATEGY.push({ match: /.*学.*冰[弹彈].*/, weight: 1000, priority: 2, type: SKILL_TYPE.干冰弹 })// [干冰弹 学习干冰弹]
 STRATEGY.push({ match: /.*学.*车.*/, weight: 1000, priority: 2, type: SKILL_TYPE.装甲车 })// [装甲车 学习裝甲车]
@@ -40,7 +39,7 @@ STRATEGY.push({ match: /.*压[弹彈].*连.*/, weight: 1000, priority: 2, type: 
 STRATEGY.push({ match: /.*大冰[弹彈].*/, weight: 1000, priority: 2, type: SKILL_TYPE.干冰弹 })// [极寒大冰弹 强化升级为极寒大冰弹，命中后分裂出附带所有强化效果的干冰子母弹]
 STRATEGY.push({ match: /.*冰[弹彈]齐射.*/, weight: 999, priority: 2, type: SKILL_TYPE.干冰弹 })// [干冰弹齐射 干冰弹数量+1]
 STRATEGY.push({ match: /.*冰[弹彈].放.*/, weight: 998, priority: 2, type: SKILL_TYPE.干冰弹 })// [干冰弹连发 干冰弹释放次数+1]
-STRATEGY.push({ match: /.*车出击.*/, weight: 1000, priority: 2, type: SKILL_TYPE.装甲车 })// [连续出击 装甲车出击次数+1] [连续出击+ 装甲车出击次数+2，伤害-20%]
+STRATEGY.push({ match: /.*车出.*/, weight: 1000, priority: 2, type: SKILL_TYPE.装甲车 })// [连续出击 装甲车出击次数+1] [连续出击+ 装甲车出击次数+2，伤害-20%]
 STRATEGY.push({ match: /.*个.*冰.发生.*/, weight: 1000, priority: 2, type: SKILL_TYPE.冰暴发生器 })// [连环冰暴 额外释放一个冰暴发生器]
 STRATEGY.push({ match: /.*风加.*力.*/, weight: 1000, priority: 2, type: SKILL_TYPE.旋风加农 })//[旋风增压 旋风加农牵引力+50%]
 STRATEGY.push({ match: /.*个.*风加.*/, weight: 999, priority: 2, type: SKILL_TYPE.旋风加农 })//[双重旋风 同时释放2个旋风加农]
@@ -95,6 +94,7 @@ STRATEGY.forEach(skill => {
   cacheSelectNumyMap.set(skill.match, skill.selectNum || 0)
 })
 export class skillStrategy {
+  static refreshed = false
   static resetProgress() {
     progressMap.clear()
     progressMap.set(SKILL_TYPE.子弹, 100 - mainWindow.window.子弹_seekbar.widget.getProgress())
@@ -114,7 +114,7 @@ export class skillStrategy {
       test.push(skill.match.source.replace(/(\[)|(.\])/g, ""));
     });
     this.skillWeightSort(test).forEach(it => {
-      console.log(it.text, it.match, it.weight)
+      //console.log(it.text, it.match, it.weight)
     })
   }
 
