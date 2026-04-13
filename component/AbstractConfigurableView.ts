@@ -8,7 +8,7 @@ export abstract class AbstractConfigurableView<WIDGET extends AbstractConfigurab
   private pref?: Internal.LocalStorage
   protected driverInstance = driverInstance
   view!: VIEW & ConfigurableView<WIDGET>
-  private static parentView: View | null = null
+  protected static parentView: View | null = null
   constructor() {
     super();
     ui.Widget.call(this);
