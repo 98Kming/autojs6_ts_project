@@ -23,10 +23,11 @@ export type MainWindowView = {
   队友名称: JsTextView
   获取队友信息: View
   超时退出: ConfigurableView<PrefEnableNumInput>
+  开启倍速: ConfigurableView<PrefSwitch>
   启动: View
   最小化: View
-  退出: View
-  识别技能: ConfigurableView<PrefSpinner>
+  退出: View & { setOnClickListener: (listener: (view: View) => void) => void }
+  识别技能: ConfigurableView<PrefSwitch>
   子弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
   元素子弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
   温压弹_seekbar: ConfigurableView<PrefNumSeekBar> & JsSeekBar
@@ -51,6 +52,7 @@ export type MainWindowView = {
   军团_每日一刀: ConfigurableView<PrefSwitch> & JsCheckBox
   军团_异域挑战: ConfigurableView<PrefSwitch> & JsCheckBox
   军团_军团商店: ConfigurableView<PrefSwitch> & JsCheckBox
+  闪退19次: ConfigurableView<PrefSwitch> & JsCheckBox
   开始任务: View
   兑换码: View
 }
