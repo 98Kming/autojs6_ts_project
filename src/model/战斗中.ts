@@ -1,24 +1,32 @@
 import { BasePage } from "../pages/public";
-import { ocr_region, ocr_zh, ocrPointFind, screen } from "../util";
+import { ocr_region, ocr_zh, ocrPointFind, paddle_ocr, paddle_ocr_region, screen } from "../util";
 import { skillStrategy } from "./技能策略";
 
 class Page_选择技能 extends BasePage {
   static img_战斗中_选择技能 = images.read("./images/战斗中_选择技能.png")
-  static img_二载长欢_选择技能 = images.read("./images/战斗.速度角力.选择技能_424_313_644_365.png")
+  static img_能源之变_选择技能 = images.read("./images/战斗中.选择技能2_425_319_654_366.png")
   name: string = "Page_选择技能"
   private 选择技能_point!: OpenCV.Point
   is(img: ImageWrapper): boolean {
-    let point = images.findImageInRegion(img, Page_选择技能.img_战斗中_选择技能,
-      screen.width * 0.3, screen.height * 0.2, screen.width * 0.4, screen.height * 0.4)
-    if (!point && Date.now() <= 1775750400000) {
-      point = images.findImageInRegion(img, Page_选择技能.img_二载长欢_选择技能,
+    let point
+    const date = new Date('2026-05-23T00:00:00Z');
+    if (Date.now() <= date.getTime()) {
+      point = images.findImageInRegion(img, Page_选择技能.img_能源之变_选择技能,
         screen.width * 0.3, screen.height * 0.1, screen.width * 0.4, screen.height * 0.4)
+      if (point) {
+        point.y += Page_选择技能.img_能源之变_选择技能.height
+        this.选择技能_point = point
+        return true
+      }
     }
+    point = images.findImageInRegion(img, Page_选择技能.img_战斗中_选择技能,
+      screen.width * 0.3, screen.height * 0.2, screen.width * 0.4, screen.height * 0.4)
     if (point) {
-      this.选择技能_point || (this.选择技能_point = point)
-      return true
+      point.y += Page_选择技能.img_战斗中_选择技能.height
+      this.选择技能_point = point
     }
-    return false
+
+    return !!point
   }
   back(identifySkill: boolean = true): boolean {
     if (!this.selectSkill(identifySkill)) {
@@ -32,7 +40,7 @@ class Page_选择技能 extends BasePage {
     }
     return true
   }
-
+  retrySelect = 0
   selectSkill(identifySkill: boolean = true): boolean {
     let img = screen.forceCapture()
     let sure_point = images.findMultiColors(img, "#ffbe40", [[276, 0, "#ff9a0c"]],
@@ -44,6 +52,15 @@ class Page_选择技能 extends BasePage {
     if (skillPoints.length == 0) {
       return false
     }
+    // if(skillPoints[0].weight == 0) {
+    //   if(this.retrySelect < 2) {
+    //     this.retrySelect++
+    //     return false
+    //   }else {
+    //     this.retrySelect = 0
+    //   }
+    // }
+    //log(skillPoints)
     let count = sure_point ? 2 : 1
     let str = ""
     for (let i = 0; i < skillPoints.length; i++) {
@@ -60,10 +77,26 @@ class Page_选择技能 extends BasePage {
     return true
   }
 
+  // 封装计算像素点亮度的函数
+  getPixelBrightness(color: string) {
+    // 2. 提取 R, G, B 分量
+    var r = colors.red(color);
+    var g = colors.green(color);
+    var b = colors.blue(color);
+    // 3. 使用人眼感知亮度公式计算 (结果范围 0~255)
+    // 如果你需要 0~1 的小数，可以将结果除以 255
+    var brightness = r * 0.299 + g * 0.587 + b * 0.114;
+    return Math.round(brightness); // 四舍五入取整
+  }
+
   entryPoints(img: ImageWrapper, count: number, identifySkill: boolean): SkillPoint[] {
-    let y = this.选择技能_point.y + 5
+    let y = this.选择技能_point.y + 50
+    let x = count == 3 ? screen.width / 2 : screen.width - 200
     for (let i = 0; i <= 5;) {
-      if (!colors.isSimilar("#060A0D", images.pixel(img, screen.width - 200, y), 50)) {
+      //if (!colors.isSimilar("#060A0D", images.pixel(img, x, y), 100)) {
+      let num = this.getPixelBrightness(colors.toString(images.pixel(img, x, y)))
+      //log(num,x,y)
+      if (num > 70) {
         i++
       } else {
         i = 0
@@ -81,6 +114,7 @@ class Page_选择技能 extends BasePage {
     }
     if (identifySkill) {
       let temp = images.clip(img, 0, y - 10, screen.width, height)
+      //images.save(temp, "/sdcard/ocr.png")
       let ocrResult = ocr_zh(temp)
       temp.recycle()
       for (let i = 0; i < count; i++) {
@@ -92,6 +126,8 @@ class Page_选择技能 extends BasePage {
           it.weight = strategy.weight
           it.match = strategy.match.source
           //log(it.name, it.weight, it.match)
+        } else {
+          //skillPoints[i].weight = 0
         }
       }
       return skillPoints.sort((a, b) => b.weight! - a.weight!)
@@ -218,6 +254,9 @@ class Page_战斗中 extends BasePage {
     this.暂停_point = images.findImageInRegion(img, Page_战斗中.img_暂停,
       0, 0, screen.width * 0.2, screen.height * 0.2, 0.8)
     if (this.暂停_point) {
+      if(!images.findColorInRegion(img, "#101310", this.暂停_point.x-5, this.暂停_point.y, 5, 10, 50)){
+        return false
+      }
       this.暂停_point.x += 5
       this.暂停_point.y += 5
     }

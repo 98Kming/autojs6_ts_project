@@ -9,8 +9,8 @@ enum SKILL_TYPE {
 }
 abstract class Skill {
   abstract match: RegExp
-  weight = 0
-  priority = 0
+  weight = 0 // 技能权重，权重高的技能优先级高
+  priority = 0 // 技能优先级，优先级高的技能优先级高
   abstract type: SKILL_TYPE
   selectNum?: number = 0 // 大于0时 局内每选择1次技能优先级priority下降一级
 }
@@ -85,7 +85,7 @@ STRATEGY.push({ match: /.*冰.发生.*/, weight: 1000, priority: 5, type: SKILL_
 STRATEGY.push({ match: /.*风加.*/, weight: 1000, priority: 5, type: SKILL_TYPE.旋风加农 })// 其他旋风加农技能
 STRATEGY.push({ match: /.*电磁.*/, weight: 1000, priority: 5, type: SKILL_TYPE.电磁穿刺 })// 其他电磁穿刺技能
 STRATEGY.push({ match: /.*油[弹彈].*/, weight: 1000, priority: 5, type: SKILL_TYPE.燃油弹 })// 其他燃油弹技能
-STRATEGY.push({ match: /.*/, weight: 1000, priority: 6, type: SKILL_TYPE.其他 })// 其他燃油弹技能
+STRATEGY.push({ match: /.*/, weight: 1000, priority: 8, type: SKILL_TYPE.其他 })// 其他技能
 const progressMap = new Map<SKILL_TYPE, number>()
 const cachePriorityMap = new Map<RegExp, number>()
 const cacheSelectNumyMap = new Map<RegExp, number>()
@@ -137,7 +137,7 @@ export class skillStrategy {
     let weight
     for (let it of STRATEGY) {
       if (it.match.test(text)) {
-        weight = { text: text, match: it.match, weight: it.weight - it.priority * 100 - progressMap.get(it.type)! * 5 }
+        weight = { text: text, match: it.match, weight: it.weight - it.priority * 100 - progressMap.get(it.type)! * 5}
         if (it.selectNum != 0) {
           it.priority++
           it.selectNum && it.selectNum--

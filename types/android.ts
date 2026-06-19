@@ -16,3 +16,15 @@ type GoogleMLKitOcrResult = {
 declare let gmlkit: {
   ocr(img: ImageWrapper, lang: string): GoogleMLKitOcrResult
 }
+type PaddleOcrResult = [
+  {
+    text: string
+    bounds: {
+      left: number
+      top: number
+      right: number
+      bottom: number
+    }
+  }
+]
+declare let paddle: { ocr: (img: ImageWrapper, useSim: boolean) => PaddleOcrResult }

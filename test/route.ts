@@ -13,7 +13,6 @@ import { page_先锋宝藏 } from "../src/pages/战斗/先锋宝藏";
 import { page_战斗 } from "../src/pages/战斗/战斗";
 import { page_碧海凉夏 } from "../src/pages/战斗/碧海凉夏";
 import { page_邮件 } from "../src/pages/战斗/邮件";
-import { page_团圆留念, page_燃梦对撞, page_飞度欢年 } from "../src/pages/战斗/飞度欢年";
 import { page_服务器选择 } from "../src/pages/服务器选择";
 import { screen } from "../src/util";
 log('路由测试开始')

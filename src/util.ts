@@ -56,6 +56,22 @@ export function ocr_zh(img: ImageWrapper): GoogleMLKitOcrResult {
   return result
 }
 
+export function paddle_ocr(img: ImageWrapper): PaddleOcrResult {
+  let t = Date.now()
+  let result = paddle.ocr(img,true)
+  log(`paddle ocr识别耗时:${Date.now() - t}`)
+  return result
+}
+
+export function paddle_ocr_region(ocr_result: PaddleOcrResult, left: number, top: number, width: number, height: number) { 
+  let text = ""
+  ocr_result.forEach(it=>{
+    if (it.bounds.left > left && it.bounds.top > top && it.bounds.right < (left + width) && it.bounds.bottom < (top + height)) {
+      text += ' ' + it.text.replace(/(\r\n|\n|\r)/gm, "")
+    }
+  })
+  return text
+}
 export function ocr_region(ocr_result: GoogleMLKitOcrResult, left: number, top: number, width: number, height: number) {
   let text = ""
   if (!ocr_result.children) {

@@ -7,23 +7,21 @@ import { page_军团 } from "../军团/军团";
 import { page_基地 } from "../基地/基地";
 import { page_服务器选择 } from "../服务器选择";
 import { page_战斗_下拉菜单 } from "./下拉菜单";
-import { page_二载长欢 } from "./二载长欢";
 import { page_先锋宝藏 } from "./先锋宝藏";
 import { page_碧海凉夏 } from "./碧海凉夏";
 import { page_速度角力 } from "./速度角力";
-import { page_飞度欢年 } from "./飞度欢年";
-
+import { page_火种源降临 } from "./火种源降临";
+import { page_异星盟友 } from "./异星盟友";
+import { page_端午 } from "./闲趣五一";
 class Page_战斗 extends BasePage {
   name: string = "Page_战斗"
   static img_战斗_white = images.read("./images/战斗_white.png")
   static img_战斗 = images.read("./images/战斗.png")
   static img_开始游戏 = images.read("./images/战斗_开始游戏.png")
-  static img_速度角力_开始游戏 = images.read("./images/战斗.速度角力_开始游戏.png")
-  static img_二载长欢_开始游戏 = images.read("./images/二载长欢_开始游戏.png")
   static img_碧海凉夏_入口 = images.read("./images/战斗_碧海凉夏_入口.png")
   static img_先锋宝藏_入口 = images.read("./images/战斗_先锋宝藏_入口.png")
-  static img_速度角力_入口 = images.read("./images/战斗.速度角力_162_336_238_371.png")
-  static img_二载长欢_入口 = images.read("./images/二载长欢_入口.png")
+  static img_异星盟友_入口 = images.read("./images/战斗.异星盟友_103_320_240_378.png")
+  static img_端午_入口 = images.read("./images/战斗.端午_138_323_224_363.png")
   static img_下拉菜单_入口 = images.read("./images/战斗_下拉菜单_入口.png")
   readonly color = Page_战斗.img_战斗_white.pixel(0, 0)
   private 开始游戏_point: OpenCV.Point | null = null
@@ -54,14 +52,15 @@ class Page_战斗 extends BasePage {
       screen.width * 0, screen.height * 0.1, screen.width * 0.15, screen.height * 0.6, 0.8)
     return this.click(point)
   }
-  click_速度角力(): boolean {
-    let point = images.findImageInRegion(screen.capture(), Page_战斗.img_速度角力_入口,
-      screen.width * 0.1, screen.height * 0.1, screen.width * 0.2, screen.height * 0.2, 0.8)
+  click_异星盟友(): boolean {
+    let point = images.findImageInRegion(screen.capture(), Page_战斗.img_异星盟友_入口,
+      screen.width * 0, screen.height * 0.1, screen.width * 0.3, screen.height * 0.3, 0.5)
+    point && (point.x += 10)
     return this.click(point)
   }
-  click_二载长欢(): boolean {
-    let point = images.findImageInRegion(screen.capture(), Page_战斗.img_二载长欢_入口,
-      screen.width * 0, screen.height * 0.1, screen.width * 0.25, screen.height * 0.2, 0.8)
+  click_端午(): boolean {
+    let point = images.findImageInRegion(screen.capture(), Page_战斗.img_端午_入口,
+      screen.width * 0, screen.height * 0.1, screen.width * 0.3, screen.height * 0.5, 0.5)
     return this.click(point)
   }
   click_下拉菜单(): boolean {
@@ -69,16 +68,16 @@ class Page_战斗 extends BasePage {
       screen.width * 0.8, screen.height * 0.1, screen.width * 0.2, screen.height * 0.3)
     return point != null && this.clickPoint(point.x + 10, point.y + 30)
   }
+  static 开始游戏2 = images.read("./images/战斗.能源之变.开始游戏_421_1516_657_1615.png")
   click_开始游戏(): boolean {
-    if(Date.now() <= 1775750400000) {
-      //log("速度角力", images.matchTemplate(screen.capture(), Page_战斗.img_速度角力_开始游戏,{threshold: 0.5}))
-      this.开始游戏_point = images.findImageInRegion(screen.capture(), Page_战斗.img_速度角力_开始游戏,
-        screen.width * 0.3, screen.height * 0.7, screen.width * 0.4, screen.height * 0.2,0.6)
+    const date = new Date('2026-05-23T00:00:00Z');
+    if (Date.now() <= date.getTime()) {
+      return this.click(images.findImageInRegion(screen.capture(), Page_战斗.开始游戏2,
+        screen.width * 0.3, screen.height * 0.7, screen.width * 0.4, screen.height * 0.2))
     } else {
-      this.开始游戏_point = images.findImageInRegion(screen.capture(), Page_战斗.img_开始游戏,
-        screen.width * 0.3, screen.height * 0.7, screen.width * 0.4, screen.height * 0.2)
+      return this.click(images.findImageInRegion(screen.capture(), Page_战斗.img_开始游戏,
+        screen.width * 0.3, screen.height * 0.7, screen.width * 0.4, screen.height * 0.2))
     }
-    return this.click(this.开始游戏_point)
   }
   routes(): Route[] | void {
     return [
@@ -86,8 +85,8 @@ class Page_战斗 extends BasePage {
       { nextPage: page_军团, action: () => page_军团.click_军团() },
       { nextPage: page_碧海凉夏, action: this.click_碧海凉夏 },
       { nextPage: page_先锋宝藏, action: this.click_先锋宝藏 },
-      { nextPage: page_速度角力, action: this.click_速度角力 },
-      { nextPage: page_二载长欢, action: this.click_二载长欢 },
+      // { nextPage: page_异星盟友, action: this.click_异星盟友 },
+      { nextPage: page_端午, action: this.click_端午 },
       { nextPage: page_个人信息, action: this.click_头像 },
       { nextPage: page_战斗_下拉菜单, action: this.click_下拉菜单 },
       { nextPage: page_组队邀请_接受邀请列表, action: () => this.click(副本邀请_point()) },

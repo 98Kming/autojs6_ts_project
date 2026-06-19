@@ -16,7 +16,7 @@ export abstract class BasePage {
   abstract is(img: ImageWrapper): boolean
   // 返回上一页
   back(): boolean {
-    return this.clickPoint(100, screen.height - 100)
+    return this.clickPoint(50, screen.height - 100)
   }
   routes(): Route[] | void { return [] } // 路由表
   constructor() {
@@ -324,14 +324,20 @@ export function pageChange(beforeImg: ImageWrapper) {
 // 兜底页面
 class UnknownPage extends BasePage {
   name: string = "未知页面"
+  static img_跳过 = images.read("./images/战斗.能源之变.跳过_912_283_986_349.png")
   is(img: ImageWrapper): boolean { return true }
   back(): boolean {
     let point = 关闭_point()
     if (point) {
       return this.click(point)
     }
+    point = images.findImageInRegion(screen.capture(), UnknownPage.img_跳过,
+      screen.width * 0.6, screen.height * 0.1, screen.width * 0.4, screen.height * 0.4) || undefined
+    if (point) {
+      return this.click(point)
+    }
     const beforeImg = screen.forceCapture()
-    this.clickPoint(200, screen.height - 50)
+    this.clickPoint(50, screen.height - 50)
     sleep(150)
     this.clickPoint(screen.width / 2 - 20, screen.height - 20)
     sleep(1000)

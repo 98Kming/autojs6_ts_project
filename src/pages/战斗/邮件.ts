@@ -6,7 +6,7 @@ class Page_邮件 extends BasePage {
   name: string = "Page_邮件";
   is(img: ImageWrapper): boolean {
     let point = images.findImageInRegion(img, Page_邮件.img_指挥官邮箱,
-      screen.width * 0.1, screen.height * 0.2, screen.width * 0.5, screen.height * 0.2)
+      screen.width * 0.1, screen.height * 0.2, screen.width * 0.5, screen.height * 0.2, 0.7)
     return !!point
   }
   领取邮件(): boolean {
