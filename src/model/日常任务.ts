@@ -12,8 +12,8 @@ import { page_先锋宝藏 } from "../pages/战斗/先锋宝藏"
 import { page_声波震天, page_异星盟友, page_星海商市, page_星球联结 } from "../pages/战斗/异星盟友"
 import { page_战斗 } from "../pages/战斗/战斗"
 import { page_碧海凉夏 } from "../pages/战斗/碧海凉夏"
+import { page_手记, page_机械之心, page_车友集会, page_援手 } from "../pages/战斗/援手"
 import { page_邮件 } from "../pages/战斗/邮件"
-import { page_正阳吉时, page_端午, page_舟趣横生 } from "../pages/战斗/闲趣五一"
 import { page_服务器选择 } from "../pages/服务器选择"
 import { 闪退 } from "./闪退"
 
@@ -41,12 +41,13 @@ export class 日常任务 {
         }
         闪退.start(gameConfig)
       }
-      const date = new Date('2026-06-25T00:00:00Z');
-      if (Date.now() <= date.getTime()) {
-        if (PageRoute.goto(page_舟趣横生)) {
-          if (!page_舟趣横生.click_免费()) log("舟趣横生 无免费次数")
+      if(Date.now() <= 1783526400000) {
+        let flag = PageRoute.goto(page_援手)
+        if(flag) {
+          log('开始援手')
+          PageRoute.goto(page_手记) && page_手记.click_签到()
+          PageRoute.goto(page_机械之心) && page_机械之心.click_免费()
         }
-        PageRoute.goto(page_正阳吉时) && page_正阳吉时.click_签到()
       }
       ui.先锋宝藏_免费抽.isChecked() && PageRoute.goto(page_先锋宝藏) && page_先锋宝藏.click_免费()
       ui.碧海凉夏_免费抽.isChecked() && PageRoute.goto(page_碧海凉夏) && page_碧海凉夏.click_免费()
