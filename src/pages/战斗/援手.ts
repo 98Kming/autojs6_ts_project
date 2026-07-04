@@ -8,10 +8,7 @@ class Page_援手 extends BasePage {
   name: string = "Page_援手"
   private 机械之心_point?: OpenCV.Point
   is(img: ImageWrapper): boolean {
-    let point = images.findImageInRegion(img, Page_援手.img_机械之心,
-      Math.max(714 - 50, 0), Math.max(976 - 400, 0),
-      Math.min(807 + 50, screen.width) - Math.max(714 - 50, 0),
-      Math.min(1049 + 400, screen.height) - Math.max(976 - 400, 0))
+    let point = images.findImage(img, Page_援手.img_机械之心)
     if (point) {
       this.机械之心_point || (this.机械之心_point = point)
       return true
@@ -24,10 +21,7 @@ class Page_援手 extends BasePage {
   }
 
   click_手记() {
-    let point = images.findImageInRegion(screen.capture(), Page_援手.img_手记,
-      Math.max(491 - 50, 0), Math.max(1894 - 400, 0),
-      Math.min(589 + 50, screen.width) - Math.max(491 - 50, 0),
-      Math.min(1975 + 400, screen.height) - Math.max(1894 - 400, 0), 0.8)
+    let point = images.findImage(screen.capture(), Page_援手.img_手记,{threshold:0.8})
     return this.click(point)
   }
 
@@ -51,10 +45,7 @@ class Page_机械之心 extends BasePage {
   static img_机械之心_main = images.read("./images/援手_机械之心_main_738_2315_880_2374.png")
   name: string = "Page_机械之心"
   is(img: ImageWrapper): boolean {
-    let point = images.findImageInRegion(img, Page_机械之心.img_机械之心_main,
-      Math.max(738 - 50, 0), Math.max(2315 - 400, 0),
-      Math.min(880 + 50, screen.width) - Math.max(738 - 50, 0),
-      Math.min(2374 + 400, screen.height) - Math.max(2315 - 400, 0))
+    let point = images.findImage(img, Page_机械之心.img_机械之心_main)
     if (point) {
       return true
     }
@@ -62,10 +53,7 @@ class Page_机械之心 extends BasePage {
   }
 
   click_免费() {
-    let point = images.findImageInRegion(screen.capture(), Page_机械之心.img_机械之心_免费,
-      Math.max(224 - 50, 0), Math.max(2047 - 400, 0),
-      Math.min(339 + 50, screen.width) - Math.max(224 - 50, 0),
-      Math.min(2109 + 400, screen.height) - Math.max(2047 - 400, 0))
+    let point = images.findImage(screen.capture(), Page_机械之心.img_机械之心_免费)
     if (this.click(point)) {
       sleep(1200)
       return this.back()
@@ -79,10 +67,7 @@ class Page_手记 extends BasePage {
   static img_手记_签到 = images.read("./images/援手_手记_签到_209_1126_334_1162.png")
   name: string = "Page_手记"
   is(img: ImageWrapper): boolean {
-    let point = images.findImageInRegion(img, Page_手记.img_手记_main,
-      Math.max(315 - 50, 0), Math.max(745 - 400, 0),
-      Math.min(532 + 50, screen.width) - Math.max(315 - 50, 0),
-      Math.min(806 + 400, screen.height) - Math.max(745 - 400, 0))
+    let point = images.findImage(img, Page_手记.img_手记_main)
     return !!point
   }
 

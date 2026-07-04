@@ -252,8 +252,7 @@ class Page_战斗中 extends BasePage {
   暂停_point!: OpenCV.Point | null
   is(img: ImageWrapper): boolean {
     this.暂停_point = images.findImageInRegion(img, Page_战斗中.img_暂停,
-      60, 0, 60, screen.height * 0.2, 0.8)
-      log(this.暂停_point, 22)
+      0, 0, screen.width * 0.2, screen.height * 0.2, 0.8)
     if (this.暂停_point) {
       if(!images.findColorInRegion(img, "#101310", this.暂停_point.x-5, this.暂停_point.y, 5, 10, 50)){
         return false
