@@ -3,33 +3,33 @@ import { screen } from "../util"
 
 type Data = {
   last_page: number,
-  data: [{
+  data: Array<{
     name: string,
     code: string,
-    etime_int: number,
-    stime_int: number,
-  }]
+  }>
 }
 enum 兑换结果 {
-  成功, 领取过, 过期, 不存在, 识别失败
+  成功, 领取过, 过期, 不存在, 识别失败, 错误
 }
-type ExpireCode = {
+type RedeemCode = {
   updateTime: number,
-  list: string[]
+  failCodes: string[],
+  successCodes: string[]
 }
-const redeemCode = storages.create("redeemCode")
-let expireCodeStr = redeemCode.get("expireCode")
-let expireCode: ExpireCode  = {
-    updateTime: 0,
-    list: []
-  }
+const xjskp = storages.create("xjskp")
+let redeemCode: RedeemCode = {
+  updateTime: 0,
+  failCodes: [],
+  successCodes: []
+}
 try {
-  let p = JSON.parse(expireCodeStr)
-  if(p) expireCode = p
+  let str = xjskp.get("redeemCode")
+  redeemCode = JSON.parse(str) as RedeemCode
 } catch (error) {
-  // 异常清除缓存
-  redeemCode.remove("expireCode")
+  console.error("兑换码缓存异常，清除缓存")
+  xjskp.remove("redeemCode")
 }
+log("兑换码缓存", redeemCode.failCodes.length + redeemCode.successCodes.length)
 
 export class 兑换码 {
   static 兑换_point: OpenCV.Point
@@ -40,6 +40,7 @@ export class 兑换码 {
   static img_兑换码_冷却 = images.read("./images/兑换码_兑换冷却.jpg")
   static img_兑换码_过期 = images.read("./images/兑换码_兑换码过期.jpg")
   static img_兑换码_不存在 = images.read("./images/兑换码_兑换码不存在.jpg")
+  static img_兑换码_错误 = images.read("./images/兑换码_错误.png")
   static has_兑换(img: ImageWrapper) {
     let point = images.findImageInRegion(img, this.img_兑换,
       screen.width * 0.6, screen.height * 0.5, screen.width * 0.3, screen.height * 0.3)
@@ -79,53 +80,79 @@ export class 兑换码 {
     return !!images.findImageInRegion(img, this.img_兑换码_不存在,
       screen.width * 0.2, screen.height * 0.4, screen.width * 0.5, screen.height * 0.3)
   }
+  static has_错误(img: ImageWrapper) {
+    return !!images.findImageInRegion(img, this.img_兑换码_错误,
+      200, screen.height * 0.4, 800, screen.height * 0.3)
+  }
 
   static start() {
     let successCount = 0
     let page = 0
     let max = 1
-    let expireCodeSet = new Set(expireCode.list)
-    log(expireCode.list)
-    log(expireCodeSet.has("四海升平"))
+    let successCodes = []
+    let failCodes = []
     while (++page <= max) {
-      //let r = http.get(`https://www.xiaopiaa.com/api.applet/getNcodesList`);
       let r = http.get(`https://jshi.xiaopidd.com/api.applet/getNcodesListV2?lmid=0&cid=1&page=${page}&limit=10`);
       let data = r!.body.json().data as Data
       let arr = data.data
       max = data.last_page
-      console.log("本次获取数量", data.data.length)
-      for (let i = 0; i < arr.length;) {
-        let obj = arr[i]
-        if (expireCodeSet.has(obj.code)) {
-          i++
+      console.log("第", page, "页，共", arr.length, "个")
+      for (let obj of arr) {
+        if (!obj.code) {
+          failCodes.unshift(obj.code)
           continue
+        }
+        if (redeemCode.successCodes.includes(obj.code) || redeemCode.failCodes.includes(obj.code)) {
+          max = 0
+          log("该兑换码已缓存")
+          break
         }
         switch (this.action_兑换(obj.code)) {
           case 兑换结果.成功:
-            log("成功兑换第" + ++i + "个兑换码，" + obj.name + ":" + obj.code)
             successCount++
+          case 兑换结果.领取过:
+            successCodes.unshift(obj.code)
             break
           case 兑换结果.不存在:
-            log("第" + ++i + "个兑换码，" + obj.name + ":" + obj.code + "不存在")
-            expireCodeSet.add(obj.code)
-            break
           case 兑换结果.过期:
-            log("第" + ++i + "个兑换码，" + obj.name + ":" + obj.code + "已过期")
-            expireCodeSet.add(obj.code)
+          case 兑换结果.错误:
+            failCodes.unshift(obj.code)
             break
-          case 兑换结果.领取过:
-            log("第" + ++i + "个兑换码，" + obj.name + ":" + obj.code + "领取过")
-            break
-          default:
-            console.error(obj.code, "兑换失败")
-
         }
       }
     }
-    expireCode.list = Array.from(expireCodeSet)
-    expireCode.updateTime = Date.now()
-    log("本次一共兑换:" + successCount + "个兑换码") // 初始10把
-    redeemCode.put("expireCode", JSON.stringify(expireCode))
+    let i = 0;
+    while (i < redeemCode.successCodes.length) {
+      let code = redeemCode.successCodes[i]
+      switch (this.action_兑换(code)) {
+        case 兑换结果.成功:
+          successCount++
+          i++
+        case 兑换结果.领取过:
+          i++
+          successCodes.unshift(code)
+          break
+        case 兑换结果.不存在:
+          console.error("缓存兑换码不存在:" + code)
+          redeemCode.successCodes.splice(i, 1)
+          redeemCode.failCodes.unshift(code)
+          break
+        case 兑换结果.过期:
+          console.error("缓存兑换码过期:" + code)
+          redeemCode.successCodes.splice(i, 1)
+          redeemCode.failCodes.unshift(code)
+          break
+        case 兑换结果.错误:
+          console.error("缓存兑换码错误:" + code)
+          redeemCode.successCodes.splice(i, 1)
+          redeemCode.failCodes.unshift(code)
+          break
+      }
+    }
+    log("本次一共兑换:" + successCount + "个兑换码")
+    redeemCode.successCodes.unshift(...successCodes)
+    redeemCode.failCodes.unshift(...failCodes)
+    xjskp.put("redeemCode", JSON.stringify(redeemCode))
   }
 
   static action_兑换(code: string) {
@@ -188,12 +215,14 @@ export class 兑换码 {
         return 兑换结果.过期
       } else if (this.has_不存在(img)) {
         return 兑换结果.不存在
+      } else if (this.has_错误(img)) {
+        return 兑换结果.错误
       } else if (this.has_冷却中(img)) {
-        log("冷却中")
+        log("冷却中", img.hashCode())
         sleep(2 * 60 * 1000)
         return 兑换结果.识别失败
       } else {
-        log("未识别到兑换结果", unIdentifyNum)
+        log("未识别到兑换结果", unIdentifyNum, img.hashCode())
         unIdentifyNum++
       }
     }
